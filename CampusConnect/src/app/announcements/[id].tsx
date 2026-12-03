@@ -1,4 +1,4 @@
-import { Link, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { sampleAnnouncements } from '@/components/AnnouncementPanel';
@@ -7,6 +7,14 @@ export default function AnnouncementDetailScreen() {
   const { id } = useLocalSearchParams<{ id?: string | string[] }>();
   const normalizedId = Array.isArray(id) ? id[0] : id;
   const announcement = sampleAnnouncements.find(item => item.id === normalizedId);
+  const goBack = () => {
+    if (router.canGoBack()) {
+      router.back();
+      return;
+    }
+
+    router.replace('/announcements');
+  };
 
   if (!announcement) {
     return (
@@ -15,11 +23,9 @@ export default function AnnouncementDetailScreen() {
         <Text style={styles.message}>
           We could not find the requested announcement. Please choose a valid item from the list.
         </Text>
-        <Link href="/announcements" asChild>
-          <Pressable style={styles.button}>
-            <Text style={styles.buttonText}>Back to announcements</Text>
-          </Pressable>
-        </Link>
+        <Pressable accessibilityRole="button" onPress={goBack} style={styles.button}>
+          <Text style={styles.buttonText}>Go Back</Text>
+        </Pressable>
       </View>
     );
   }
@@ -39,15 +45,11 @@ export default function AnnouncementDetailScreen() {
         <Text style={styles.metaValue}>{announcement.read ? 'Read' : 'Unread'}</Text>
       </View>
 
-      <Text style={styles.message}>
-        This announcement was opened from route ID: {announcement.id}.
-      </Text>
+      <Text style={styles.message}>{announcement.details}</Text>
 
-      <Link href="/announcements" asChild>
-        <Pressable style={styles.button}>
-          <Text style={styles.buttonText}>Back to announcements</Text>
-        </Pressable>
-      </Link>
+      <Pressable accessibilityRole="button" onPress={goBack} style={styles.button}>
+        <Text style={styles.buttonText}>Back to Previous Screen</Text>
+      </Pressable>
     </View>
   );
 }

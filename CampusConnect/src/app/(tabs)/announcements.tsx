@@ -8,7 +8,10 @@ export default function AnnouncementsScreen() {
     <View style={styles.screen}>
       <AnnouncementPanel
         onSelectAnnouncement={announcement => {
-          router.push(`/announcements/${announcement.id}`);
+          router.push({
+            pathname: '/announcements/[id]',
+            params: { id: announcement.id },
+          });
         }}
       />
     </View>

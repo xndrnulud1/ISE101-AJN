@@ -11,18 +11,21 @@ export const sampleAnnouncements: Announcement[] = [
     id: 'ANN-001',
     title: 'Enrollment Reminder',
     category: 'Academic',
+    details: "Check the registrar's posted enrollment schedule.",
     read: false,
   },
   {
     id: 'ANN-002',
     title: 'Sports Festival Announcement',
     category: 'Events',
+    details: 'Watch for the official sports festival program.',
     read: false,
   },
   {
     id: 'ANN-003',
     title: 'Campus Clean-up Drive',
     category: 'Notice',
+    details: 'Join the campus clean-up activity and help keep our campus welcoming.',
     read: true,
   },
 ];
